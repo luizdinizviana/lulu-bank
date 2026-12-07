@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Lulu Bank</title>
   <meta name="theme-color" content="#123B2E">
   <meta name="robots" content="noindex, nofollow">
@@ -28,6 +28,7 @@
       <span></span><button data-n="0">0</button>
       <button data-apagar aria-label="Apagar">⌫</button>
     </div>
+    <button class="btn-instalar escuro" data-instalar hidden>📲 Instalar o Lulu Bank</button>
     <p id="pin-demo" class="pin-demo" hidden>Modo demonstração: a senha é <b>1234</b></p>
   </section>
 
@@ -40,6 +41,8 @@
       </div>
       <button class="icone-btn" id="btn-atualizar" aria-label="Atualizar saldo">⟳</button>
     </header>
+
+    <button class="btn-instalar" data-instalar hidden>📲 Instalar o Lulu Bank no celular</button>
 
     <section class="cartao-saldo" aria-live="polite">
       <div class="cartao-linha">
@@ -95,16 +98,21 @@
         <button type="button" data-soma="500">+ 500</button>
       </div>
       <p class="aviso-saldo" id="aviso-saldo" hidden></p>
-      <ol class="passos">
-        <li>Toque em <b>Enviar no WhatsApp</b>.</li>
-        <li>A mensagem já vai estar escrita, é só enviar.</li>
-        <li>Depois <b>grave um áudio</b> contando o motivo. 🎤</li>
-      </ol>
       <div class="acoes">
         <button type="button" class="btn-sec" id="btn-cancelar">Cancelar</button>
         <button type="submit" class="btn-pri" id="btn-enviar-saque" disabled>Enviar no WhatsApp</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Ajuda quando o Chrome não oferece a instalação direta -->
+  <dialog id="dlg-instalar" class="janela">
+    <h2>Instalar o Lulu Bank</h2>
+    <p class="instalar-passo">Toque nos <b>3 pontinhos ⋮</b> lá em cima, no canto direito do Chrome.</p>
+    <p class="instalar-passo">Depois toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</p>
+    <div class="acoes acoes-1">
+      <button type="button" class="btn-pri" id="btn-instalar-ok">Entendi</button>
+    </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" hidden></div>

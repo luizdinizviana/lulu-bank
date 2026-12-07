@@ -141,7 +141,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ouro); outl
 
 /* ===== Janela de saque ===== */
 .janela {
-  width: min(440px, calc(100% - 24px)); border: 0; border-radius: 26px; padding: 24px 22px;
+  /* Presa no topo: o teclado do celular abre embaixo e não cobre o botão. */
+  margin: max(12px, env(safe-area-inset-top)) auto auto;
+  width: min(440px, calc(100% - 24px)); border: 0; border-radius: 26px; padding: 20px 20px 18px;
   background: var(--papel); color: var(--tinta);
 }
 .janela::backdrop { background: rgba(18, 59, 46, .55); }
@@ -154,9 +156,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ouro); outl
 .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
 .chips button { padding: 12px 0; border-radius: 14px; background: var(--ouro-claro); color: var(--verde); font-weight: 700; font-size: 18px; }
 .aviso-saldo { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: #FBE7E3; color: var(--saida); font-size: 16px; }
-.passos { margin: 16px 0 0; padding-left: 24px; color: var(--tinta-2); font-size: 17px; }
-.passos li { margin: 4px 0; }
-.acoes { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; margin-top: 20px; }
+.acoes { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; margin-top: 14px; }
 .btn-sec, .btn-pri { padding: 16px 10px; border-radius: 16px; font-weight: 700; font-size: 18px; }
 .btn-sec { background: var(--creme); }
 .btn-pri { background: #1FA855; color: #fff; }
@@ -171,3 +171,13 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ouro); outl
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ===== Botão de instalar ===== */
+.btn-instalar {
+  width: 100%; margin-bottom: 16px; padding: 16px; border-radius: 18px;
+  background: var(--verde); color: var(--creme); font-weight: 700; font-size: 20px;
+  box-shadow: var(--sombra);
+}
+.btn-instalar.escuro { width: auto; margin: 0; padding: 14px 26px; background: var(--ouro); color: var(--verde); }
+.instalar-passo { margin: 0 0 12px; font-size: 19px; }
+.acoes-1 { grid-template-columns: 1fr; }

@@ -4,7 +4,7 @@
 
   var CFG = self.LULU_CONFIG || {};
   var DEMO = !CFG.API_URL;
-  var VERSAO = 'v1.0';
+  var VERSAO = 'v1.1';
   var LS = { pin: 'lulu_pin', dados: 'lulu_dados', olho: 'lulu_olho', aluguel: 'lulu_aluguel_pedido', push: 'lulu_push_ok' };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -308,6 +308,40 @@
     });
   }
 
+  // ---------- Instalar o app ----------
+  var promptInstalar = null;
+  var ehAndroid = /Android/i.test(navigator.userAgent);
+
+  function jaInstalado() {
+    return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ||
+      localStorage.getItem('lulu_instalado') === '1';
+  }
+  function atualizarBotaoInstalar() {
+    // Mostra quando o Chrome oferece a instalação, ou em Android como plano B (abre a ajuda).
+    var mostrar = !jaInstalado() && (!!promptInstalar || ehAndroid);
+    var bs = document.querySelectorAll('[data-instalar]');
+    for (var i = 0; i < bs.length; i++) bs[i].hidden = !mostrar;
+  }
+  function instalar() {
+    if (!promptInstalar) return $('dlg-instalar').showModal();
+    promptInstalar.prompt();
+    promptInstalar.userChoice.then(function (r) {
+      if (r.outcome === 'accepted') toast('Instalando… o ícone vai aparecer na tela do celular. 🎉', 6000);
+      promptInstalar = null;
+      atualizarBotaoInstalar();
+    });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();          // guardamos para disparar no nosso botão grande
+    promptInstalar = e;
+    atualizarBotaoInstalar();
+  });
+  window.addEventListener('appinstalled', function () {
+    localStorage.setItem('lulu_instalado', '1');
+    promptInstalar = null;
+    atualizarBotaoInstalar();
+  });
+
   // ---------- Início ----------
   function ligarEventos() {
     $('tela-pin').querySelector('.teclado').addEventListener('click', function (e) {
@@ -336,6 +370,10 @@
     });
     $('btn-aluguel').addEventListener('click', pedirAluguel);
     $('btn-avisos').addEventListener('click', ativarAvisos);
+    var bsInst = document.querySelectorAll('[data-instalar]');
+    for (var i = 0; i < bsInst.length; i++) bsInst[i].addEventListener('click', instalar);
+    $('btn-instalar-ok').addEventListener('click', function () { $('dlg-instalar').close(); });
+    atualizarBotaoInstalar();
     $('btn-sair').addEventListener('click', function () {
       if (!confirm('Sair do Lulu Bank neste celular?')) return;
       localStorage.removeItem(LS.pin);

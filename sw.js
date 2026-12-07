@@ -1,5 +1,5 @@
 /* Lulu Bank — service worker: funciona offline e recebe o push do aluguel. */
-var CACHE = 'lulu-bank-v1';
+var CACHE = 'lulu-bank-v2';
 var ARQUIVOS = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/config.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'
