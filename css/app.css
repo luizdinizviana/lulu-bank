@@ -1,0 +1,173 @@
+/* Lulu Bank — pensado para leitura fácil: letras grandes, alto contraste, botões gordos. */
+:root {
+  --verde: #123B2E;
+  --verde-2: #1C5241;
+  --creme: #F5F0E6;
+  --papel: #FFFDF8;
+  --ouro: #E2A33B;
+  --ouro-claro: #F6DFAE;
+  --tinta: #1D211F;
+  --tinta-2: #59615C;
+  --entrada: #1E7A4C;
+  --saida: #B0402F;
+  --borda: #E3DCCD;
+  --raio: 22px;
+  --sombra: 0 10px 30px -14px rgba(18, 59, 46, .45);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--tinta);
+  font: 400 19px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--ouro); outline-offset: 3px; }
+
+.tela {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+}
+
+/* ===== PIN ===== */
+.tela-pin {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  background: var(--verde); color: var(--creme); max-width: none;
+}
+.pin-topo { text-align: center; }
+.pin-logo { border-radius: 20px; }
+.pin-topo h1 { margin: 10px 0 4px; font-size: 32px; letter-spacing: -.5px; }
+.pin-topo p { margin: 0; opacity: .85; font-size: 20px; }
+.pin-topo p.erro { color: var(--ouro-claro); opacity: 1; font-weight: 600; }
+.pin-bolinhas { display: flex; gap: 18px; }
+.pin-bolinhas i {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--ouro); transition: background .15s, transform .15s;
+}
+.pin-bolinhas i.cheia { background: var(--ouro); transform: scale(1.1); }
+.pin-bolinhas.tremer { animation: tremer .4s; }
+@keyframes tremer { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+.teclado { display: grid; grid-template-columns: repeat(3, 84px); gap: 16px; }
+.teclado button {
+  height: 84px; border-radius: 50%;
+  background: rgba(255, 255, 255, .09); font-size: 32px; font-weight: 600;
+  transition: background .1s;
+}
+.teclado button:active { background: rgba(226, 163, 59, .45); }
+.pin-demo { font-size: 16px; opacity: .8; margin: 0; }
+
+/* ===== Início ===== */
+.topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.ola { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.4px; }
+.sub { margin: 0; color: var(--tinta-2); font-size: 15px; }
+.icone-btn {
+  width: 52px; height: 52px; border-radius: 50%; background: var(--papel);
+  border: 1px solid var(--borda); font-size: 26px;
+}
+.icone-btn.girando { animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.cartao-saldo {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, var(--verde) 0%, var(--verde-2) 100%);
+  color: var(--creme); border-radius: var(--raio); padding: 22px 22px 18px;
+  box-shadow: var(--sombra);
+}
+.cartao-saldo::after { /* detalhe dourado tipo cartão */
+  content: ""; position: absolute; right: -50px; top: -50px; width: 170px; height: 170px;
+  border-radius: 50%; border: 22px solid rgba(226, 163, 59, .22);
+}
+.cartao-linha { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+.rotulo { font-size: 17px; opacity: .9; }
+.olho { font-size: 24px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.1); }
+.saldo {
+  margin: 8px 0 14px; font-size: 44px; font-weight: 800; letter-spacing: -1px;
+  font-variant-numeric: tabular-nums; position: relative; z-index: 1;
+}
+.saldo.escondido { letter-spacing: 4px; }
+.marca { margin: 0; color: var(--ouro); font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
+
+.btn-grande {
+  width: 100%; margin-top: 16px; display: flex; align-items: center; gap: 16px; text-align: left;
+  background: var(--ouro); color: var(--verde); border-radius: var(--raio); padding: 18px 20px;
+  box-shadow: 0 8px 20px -12px rgba(226, 163, 59, .9);
+}
+.btn-grande:active { transform: scale(.98); }
+.btn-grande b { display: block; font-size: 23px; }
+.btn-grande small { font-size: 16px; opacity: .8; }
+.btn-ico { font-size: 34px; }
+
+.cartao-aluguel {
+  margin-top: 16px; background: var(--papel); border: 2px solid var(--borda);
+  border-radius: var(--raio); padding: 18px 20px;
+}
+.cartao-aluguel.urgente { border-color: var(--ouro); background: #FFF7E6; }
+.aluguel-cab { display: flex; gap: 14px; align-items: center; }
+.aluguel-ico { font-size: 34px; }
+.aluguel-titulo { margin: 0; font-weight: 700; font-size: 21px; }
+.aluguel-info { margin: 0; color: var(--tinta-2); font-size: 17px; }
+.btn-aluguel {
+  width: 100%; margin-top: 14px; padding: 15px; border-radius: 16px;
+  background: var(--verde); color: var(--creme); font-weight: 700; font-size: 19px;
+}
+.aluguel-ok { margin: 12px 0 0; color: var(--entrada); font-weight: 600; text-align: center; }
+
+.btn-avisos {
+  width: 100%; margin-top: 16px; padding: 15px; border-radius: 16px;
+  border: 2px dashed var(--verde-2); color: var(--verde); font-weight: 600; font-size: 18px;
+}
+
+.extrato { margin-top: 26px; }
+.extrato h2 { font-size: 20px; margin: 0 0 8px; }
+.extrato ul { list-style: none; margin: 0; padding: 0; background: var(--papel); border-radius: var(--raio); border: 1px solid var(--borda); }
+.extrato li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border-top: 1px solid var(--borda); }
+.extrato li:first-child { border-top: 0; }
+.extrato .desc { font-weight: 600; }
+.extrato .data { display: block; color: var(--tinta-2); font-size: 15px; font-weight: 400; }
+.extrato .valor { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.extrato .valor.mais { color: var(--entrada); }
+.extrato .valor.menos { color: var(--saida); }
+.extrato .vazio { justify-content: center; color: var(--tinta-2); }
+
+.rodape { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; color: var(--tinta-2); font-size: 14px; }
+.link { color: var(--tinta-2); text-decoration: underline; padding: 8px 0; font-size: 16px; }
+
+/* ===== Janela de saque ===== */
+.janela {
+  width: min(440px, calc(100% - 24px)); border: 0; border-radius: 26px; padding: 24px 22px;
+  background: var(--papel); color: var(--tinta);
+}
+.janela::backdrop { background: rgba(18, 59, 46, .55); }
+.janela h2 { margin: 0 0 12px; font-size: 25px; }
+.campo-valor input {
+  width: 100%; border: 2px solid var(--borda); border-radius: 18px; padding: 14px 16px;
+  font: 800 38px/1 system-ui, sans-serif; color: var(--verde); text-align: center;
+  font-variant-numeric: tabular-nums; background: #fff;
+}
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.chips button { padding: 12px 0; border-radius: 14px; background: var(--ouro-claro); color: var(--verde); font-weight: 700; font-size: 18px; }
+.aviso-saldo { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: #FBE7E3; color: var(--saida); font-size: 16px; }
+.passos { margin: 16px 0 0; padding-left: 24px; color: var(--tinta-2); font-size: 17px; }
+.passos li { margin: 4px 0; }
+.acoes { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; margin-top: 20px; }
+.btn-sec, .btn-pri { padding: 16px 10px; border-radius: 16px; font-weight: 700; font-size: 18px; }
+.btn-sec { background: var(--creme); }
+.btn-pri { background: #1FA855; color: #fff; }
+.btn-pri:disabled { opacity: .4; }
+
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  background: var(--tinta); color: #fff; padding: 14px 20px; border-radius: 14px;
+  font-size: 17px; max-width: calc(100% - 32px); box-shadow: var(--sombra); z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

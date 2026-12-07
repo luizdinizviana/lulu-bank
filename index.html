@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lulu Bank</title>
+  <meta name="theme-color" content="#123B2E">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <!-- ===== Tela do PIN ===== -->
+  <section id="tela-pin" class="tela tela-pin" hidden>
+    <div class="pin-topo">
+      <img src="icons/icon.svg" alt="" class="pin-logo" width="72" height="72">
+      <h1>Lulu Bank</h1>
+      <p id="pin-msg">Digite sua senha de 4 números</p>
+    </div>
+    <div class="pin-bolinhas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="teclado" role="group" aria-label="Teclado numérico">
+      <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+      <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+      <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+      <span></span><button data-n="0">0</button>
+      <button data-apagar aria-label="Apagar">⌫</button>
+    </div>
+    <p id="pin-demo" class="pin-demo" hidden>Modo demonstração: a senha é <b>1234</b></p>
+  </section>
+
+  <!-- ===== Tela principal ===== -->
+  <main id="tela-inicio" class="tela" hidden>
+    <header class="topo">
+      <div>
+        <p class="ola" id="ola">Olá!</p>
+        <p class="sub" id="atualizado">Atualizando…</p>
+      </div>
+      <button class="icone-btn" id="btn-atualizar" aria-label="Atualizar saldo">⟳</button>
+    </header>
+
+    <section class="cartao-saldo" aria-live="polite">
+      <div class="cartao-linha">
+        <span class="rotulo">Seu dinheiro guardado</span>
+        <button class="olho" id="btn-olho" aria-label="Esconder saldo">👁</button>
+      </div>
+      <p class="saldo" id="saldo">R$ —</p>
+      <p class="marca">Lulu Bank</p>
+    </section>
+
+    <button class="btn-grande" id="btn-saque">
+      <span class="btn-ico">💸</span>
+      <span><b>Pedir dinheiro</b><small>Fazer um saque</small></span>
+    </button>
+
+    <section class="cartao-aluguel" id="cartao-aluguel" hidden>
+      <div class="aluguel-cab">
+        <span class="aluguel-ico">🏠</span>
+        <div>
+          <p class="aluguel-titulo" id="aluguel-titulo">Aluguel</p>
+          <p class="aluguel-info" id="aluguel-info"></p>
+        </div>
+      </div>
+      <button class="btn-aluguel" id="btn-aluguel">Pagar com o Lulu Bank</button>
+      <p class="aluguel-ok" id="aluguel-ok" hidden>✓ Pedido enviado este mês</p>
+    </section>
+
+    <button class="btn-avisos" id="btn-avisos" hidden>🔔 Ligar aviso do aluguel no celular</button>
+
+    <section class="extrato">
+      <h2>Últimas movimentações</h2>
+      <ul id="lista-movs"><li class="vazio">Carregando…</li></ul>
+    </section>
+
+    <footer class="rodape">
+      <button class="link" id="btn-sair">Sair</button>
+      <span id="versao"></span>
+    </footer>
+  </main>
+
+  <!-- ===== Janela de saque ===== -->
+  <dialog id="dlg-saque" class="janela">
+    <form method="dialog" id="form-saque">
+      <h2>Quanto você quer?</h2>
+      <label class="campo-valor">
+        <span class="sr">Valor do saque</span>
+        <input id="valor-saque" inputmode="numeric" autocomplete="off" value="R$ 0,00">
+      </label>
+      <div class="chips">
+        <button type="button" data-soma="50">+ 50</button>
+        <button type="button" data-soma="100">+ 100</button>
+        <button type="button" data-soma="200">+ 200</button>
+        <button type="button" data-soma="500">+ 500</button>
+      </div>
+      <p class="aviso-saldo" id="aviso-saldo" hidden></p>
+      <ol class="passos">
+        <li>Toque em <b>Enviar no WhatsApp</b>.</li>
+        <li>A mensagem já vai estar escrita, é só enviar.</li>
+        <li>Depois <b>grave um áudio</b> contando o motivo. 🎤</li>
+      </ol>
+      <div class="acoes">
+        <button type="button" class="btn-sec" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn-pri" id="btn-enviar-saque" disabled>Enviar no WhatsApp</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
